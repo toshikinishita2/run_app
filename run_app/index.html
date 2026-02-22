@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Running Route App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- 上部左 UI -->
+  <div id="top-ui">
+    <div class="top-row"><span class="label">現在ペース</span><span id="pace-current" class="value">--</span></div>
+    <div class="top-row"><span class="label">平均ペース</span><span id="pace-average" class="value">--</span></div>
+    <div class="top-row"><span class="label">距離</span><span id="distance" class="value">0.00 / 0.00</span></div>
+    <div class="top-row"><span class="label">消費カロリー</span><span id="calories" class="value">0 kcal</span></div>
+  </div>
+
+  <!-- 距離スライダー -->
+  <div id="distance-ui">
+    <div class="distance-label">目標距離</div>
+    <div class="distance-value" id="distance-label">-- km</div>
+    <input id="distance-slider" type="range" min="0" max="30" step="1" value="0" />
+  </div>
+
+  <!-- Start / Stop / End -->
+  <div id="start-ui">
+    <button id="btn-start" class="btn primary">Start</button>
+    <button id="btn-stop" class="btn">Stop</button>
+  </div>
+  <button id="btn-end" class="btn danger">End</button>
+
+  <!-- 設定パネル -->
+  <div id="settings-panel">
+    <div id="settings-handle">設定</div>
+    <div class="settings-content">
+
+      <h2>身体情報</h2>
+
+      <div class="settings-group">
+        <label class="settings-label">身長</label>
+        <div class="settings-row">
+          <input id="height-slider" type="range" min="130" max="210" step="1" value="170" />
+          <span id="height-value">170 cm</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">体重</label>
+        <div class="settings-row">
+          <input id="weight-slider" type="range" min="30" max="150" step="1" value="65" />
+          <span id="weight-value">65 kg</span>
+        </div>
+      </div>
+
+      <h2>ルート形状</h2>
+
+      <div class="settings-group">
+        <label class="settings-label checkbox">
+          <input type="checkbox" id="return-to-start" />
+          <span>ゴールを出発地点に戻す（往復ルート）</span>
+        </label>
+      </div>
+
+      <h2>ルート条件（現在は利用不可）</h2>
+
+      <div class="settings-group disabled-option">
+        <label class="settings-label checkbox">
+          <input type="checkbox" id="avoid-hills" disabled />
+          <span>坂を避ける（現在は利用不可）</span>
+        </label>
+      </div>
+
+      <div class="settings-group disabled-option">
+        <label class="settings-label checkbox">
+          <input type="checkbox" id="avoid-signals" disabled />
+          <span>信号を避ける（現在は利用不可）</span>
+        </label>
+      </div>
+
+      <div class="settings-group disabled-option">
+        <label class="settings-label checkbox">
+          <input type="checkbox" id="prefer-paved" disabled />
+          <span>舗装路を優先（現在は利用不可）</span>
+        </label>
+      </div>
+
+      <div class="settings-group disabled-option">
+        <label class="settings-label checkbox">
+          <input type="checkbox" id="prefer-riverside" disabled />
+          <span>川沿いを優先（現在は利用不可）</span>
+        </label>
+      </div>
+
+      <div class="settings-group disabled-option">
+        <label class="settings-label checkbox">
+          <input type="checkbox" id="prefer-lit" disabled />
+          <span>街灯が多い道を優先（現在は利用不可）</span>
+        </label>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="settings-overlay"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
